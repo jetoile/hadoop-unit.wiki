@@ -1,5 +1,5 @@
 Welcome to the Hadoop Unit wiki!
 
-# What is Hadoop Unit
+[What is Hadoop Unit](https://github.com/jetoile/hadoop-unit/wiki/What-is-Hadoop-Unit)
 
-# Installation
+[Installation](https://github.com/jetoile/hadoop-unit/wiki/Installation)
