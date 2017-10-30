@@ -12,5 +12,5 @@ Indeed, it is common to need the hadoop's ecosystem to make integration test lik
 * and so on...
 
 It offers different kinds of utilization:
-* a standalone mode
-* an integration with integration tests launched with maven
+* [a standalone mode](https://github.com/jetoile/hadoop-unit/wiki/Installation-Standalone-Mode)
+* [an integration with integration tests launched with maven](https://github.com/jetoile/hadoop-unit/wiki/Installation-Maven)
