@@ -8,6 +8,8 @@ Welcome to the Hadoop Unit wiki!
 
 * [Use CLI to operate Hadoop Unit Standalone](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit)
 
+* [How to write integration test with Hadoop Unit](https://github.com/jetoile/hadoop-unit/wiki/How-to-write-integration-test-with-Hadoop-Unit)
+
 * [Build](https://github.com/jetoile/hadoop-unit/wiki/How-to-build)
 
 * [Focus](https://github.com/jetoile/hadoop-unit/wiki/Focus)
