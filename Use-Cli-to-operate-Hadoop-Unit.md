@@ -65,6 +65,9 @@ hbase shell
 hive
 ```
 
+# Hive beeline
+
+
 # Cassandra Shell
 
 * Download and unzip cassandra
