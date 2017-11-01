@@ -2,13 +2,13 @@
 
 Hadoop-unit can be used with common tools such as:
 
-* [hdfs command]()
-* [hbase shell]()
-* [kafka-console command]()
-* [hive shell]()
-* [hive beeline]()
-* [cassandra shell]()
-* [alluxio shell]()
+* [hdfs command](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit#hdfs-command)
+* [kafka-console command](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit#hdfs-command)
+* [hbase shell](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit#hbase-shell)
+* [hive shell](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit#hive-shell)
+* [hive beeline](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit#hive-beeline)
+* [cassandra shell](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit#cassandra-shell)
+* [alluxio shell](https://github.com/jetoile/hadoop-unit/wiki/Use-Cli-to-operate-Hadoop-Unit#alluxio-shell)
 
 # HDFS command
 
