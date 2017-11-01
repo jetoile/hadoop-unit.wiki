@@ -52,6 +52,8 @@ Welcome to the Hadoop Unit wiki!
 
 * [How to write integration test with Hadoop Unit](https://github.com/jetoile/hadoop-unit/wiki/How-to-write-integration-test-with-Hadoop-Unit)
 
+* [Sample](https://github.com/jetoile/hadoop-unit/wiki/Sample)
+
 * [Build](https://github.com/jetoile/hadoop-unit/wiki/How-to-build)
 
 * [Focus](https://github.com/jetoile/hadoop-unit/wiki/Focus)
