@@ -7,3 +7,9 @@ Welcome to the Hadoop Unit wiki!
   * [Integrate Hadoop Unit in your maven project](https://github.com/jetoile/hadoop-unit/wiki/Installation-Maven)
 
 * [Build](https://github.com/jetoile/hadoop-unit/wiki/How-to-build)
+
+* [Focus on ElasticSearch](https://github.com/jetoile/hadoop-unit/wiki/Focus-on-ElasticSearch)
+
+* [Focus on Redis](https://github.com/jetoile/hadoop-unit/wiki/Focus-on-Redis)
+
+* [Focus on Oozie](https://github.com/jetoile/hadoop-unit/wiki/Focus-on-Oozie)
