@@ -42,6 +42,8 @@ Welcome to the Hadoop Unit wiki!
 
 * [What is Hadoop Unit](https://github.com/jetoile/hadoop-unit/wiki/What-is-Hadoop-Unit)
 
+* [Why Hadoop Unit](https://github.com/jetoile/hadoop-unit/wiki/Why-Hadoop-unit)
+
 * [Installation](https://github.com/jetoile/hadoop-unit/wiki/Installation)
   * [Install the standalone Hadoop Unit mode](https://github.com/jetoile/hadoop-unit/wiki/Installation-Standalone-Mode)
   * [Integrate Hadoop Unit in your maven project](https://github.com/jetoile/hadoop-unit/wiki/Installation-Maven)
