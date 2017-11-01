@@ -52,7 +52,7 @@ hbase shell
 # Hive Shell
 
 * Download and unzip Hive
-* edit file `HIVE_HOME/conf/hive-site.xml`:
+* Edit file `HIVE_HOME/conf/hive-site.xml`:
 ```xml
 <configuration>
 	<property>
@@ -70,7 +70,7 @@ hive
 *For linux/MacOS user only*
 
 * Download and unzip Hive
-* Execute command: 
+* From directory `HIVE_HOME/bin`, execute command: 
 ```bash
 beeline
 ```
