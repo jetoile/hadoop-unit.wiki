@@ -257,7 +257,8 @@ public class HdfsBootstrapIntegrationTest {
 }
 ```
 
-## Remote mode
+# Use the maven integration plugin in mode remote
+
 This plugin start/stop a remote local hadoop-unit-standalone.
 
 To use it, add into the pom project stuff like that:
@@ -355,13 +356,13 @@ Values can be:
 * ALLUXIO
 * REDIS
 
-hadoopUnitPath is not mandatory but system enviroment variable HADOOP_UNIT_HOME must be defined. 
+`hadoopUnitPath` is not mandatory but system enviroment variable `HADOOP_UNIT_HOME` must be defined. 
 
-exec variable is optional.
+`exec` variable is optional.
 
-If both are set, HADOOP_UNIT_HOME override hadoopUnitPath.
+If both are set, `HADOOP_UNIT_HOME` override `hadoopUnitPath`.
 
-Warning: This plugin will modify hadoop.properties and delete hadoop unit logs.
+*Warning: This plugin will modify hadoop.properties and delete hadoop unit logs.*
 
 Here is a sample integration test:
 ```java
