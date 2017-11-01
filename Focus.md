@@ -1,8 +1,8 @@
 # Focus
 
-* [Focus on Elasticsearch]
-* [Focus on Redis]
-* [Focus on Oozie]
+* [Focus on Elasticsearch](https://github.com/jetoile/hadoop-unit/wiki/Focus#focus-on-elasticsearch)
+* [Focus on Redis](https://github.com/jetoile/hadoop-unit/wiki/Focus#focus-on-redis)
+* [Focus on Oozie](https://github.com/jetoile/hadoop-unit/wiki/Focus#focus-on-oozie)
 
 # Focus on ElasticSearch
 
