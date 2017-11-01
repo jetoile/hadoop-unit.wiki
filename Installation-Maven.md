@@ -58,3 +58,353 @@ public static void tearDown() throws NotFoundServiceException {
 
 > **Note that, in this mode, you could have classpath issues (with guava for example) with yours tests. Indeed, because Hadoop Unit has a lot of dependencies (hadoop's hells), you may have stuff like ```NoSuchMethodError``` or ```NoClassDefFound```.
 To fix these issues, use the maven's exclusion option.**
+
+# Use the maven integration plugin in mode embedded
+
+>**This is the recommended mode**
+
+
+To use it, add into the pom project stuff like that:
+```xml
+<dependencies>
+    <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>4.11</version>
+        <scope>test</scope>
+    </dependency>
+
+     <dependency>
+        <groupId>fr.jetoile.hadoop</groupId>
+        <artifactId>hadoop-unit-client-hdfs</artifactId>
+        <version>2.5</version>
+        <scope>test</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>fr.jetoile.hadoop</groupId>
+        <artifactId>hadoop-unit-client-hive</artifactId>
+        <version>2.5</version>
+        <scope>test</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>fr.jetoile.hadoop</groupId>
+        <artifactId>hadoop-unit-client-spark</artifactId>
+        <version>2.5</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+                <excludes>
+                    <exclude>**/*IntegrationTest.java</exclude>
+                </excludes>
+            </configuration>
+            <executions>
+                <execution>
+                    <id>integration-test</id>
+                    <goals>
+                        <goal>test</goal>
+                    </goals>
+                    <phase>integration-test</phase>
+                    <configuration>
+                        <excludes>
+                            <exclude>none</exclude>
+                        </excludes>
+                        <includes>
+                            <include>**/*IntegrationTest.java</include>
+                        </includes>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+
+        <plugin>
+            <artifactId>hadoop-unit-maven-plugin</artifactId>
+            <groupId>fr.jetoile.hadoop</groupId>
+            <version>${hadoop-unit.version}</version>
+            <executions>
+                <execution>
+                    <id>start</id>
+                    <goals>
+                        <goal>embedded-start</goal>
+                    </goals>
+                    <phase>pre-integration-test</phase>
+                </execution>
+                <execution>
+                    <id>embedded-stop</id>
+                    <goals>
+                        <goal>embedded-stop</goal>
+                    </goals>
+                    <phase>post-integration-test</phase>
+                </execution>
+            </executions>
+            <configuration>
+                <components>
+                    <componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+                        <componentName>HDFS</componentName>
+                        <artifact>fr.jetoile.hadoop:hadoop-unit-hdfs:${hadoop-unit.version}</artifact>
+                    </componentArtifact>
+                    <componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+                        <componentName>ZOOKEEPER</componentName>
+                        <artifact>fr.jetoile.hadoop:hadoop-unit-zookeeper:${hadoop-unit.version}</artifact>
+                    </componentArtifact>
+                    <componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+                        <componentName>HIVEMETA</componentName>
+                        <artifact>fr.jetoile.hadoop:hadoop-unit-hive:${hadoop-unit.version}</artifact>
+                    </componentArtifact>
+                    <componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+                        <componentName>HIVESERVER2</componentName>
+                        <artifact>fr.jetoile.hadoop:hadoop-unit-hive:${hadoop-unit.version}</artifact>
+                    </componentArtifact>
+                    <componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+                        <componentName>SOLRCLOUD</componentName>
+                        <artifact>fr.jetoile.hadoop:hadoop-unit-solrcloud:${hadoop-unit.version}</artifact>
+                        <properties>
+                            <solr.dir>file://${project.basedir}/src/test/resources/solr</solr.dir>
+                        </properties>
+                    </componentArtifact>
+                </components>
+
+            </configuration>
+
+        </plugin>
+
+    </plugins>
+</build>
+```
+Values can be:
+* HDFS
+* ZOOKEEPER
+* HIVEMETA
+* HIVESERVER2
+* SOLR
+* SOLRCLOUD
+* OOZIE
+* KAFKA
+* HBASE
+* MONGODB
+* CASSANDRA
+* ELASTICSEARCH
+* NEO4J
+* KNOX
+* ALLUXIO
+* REDIS
+
+It is also possible to override configurations with a list of `properties` which accept a map (ie. `<key>value</key>` and where `key` is a property from the file `hadoop-unit-default.properties`). 
+
+For solrcloud, it is mandatory to indicate where is the solr config:
+
+```xml
+    <componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+        <componentName>SOLRCLOUD</componentName>
+        <artifact>fr.jetoile.hadoop:hadoop-unit-solrcloud:${hadoop-unit.version}</artifact>
+        <properties>
+            <solr.dir>file://${project.basedir}/src/test/resources/solr</solr.dir>
+        </properties>
+    </componentArtifact>
+```
+
+Here is a sample integration test:
+```java
+public class HdfsBootstrapIntegrationTest {
+
+    static private Configuration configuration;
+
+
+    @BeforeClass
+    public static void setup() throws BootstrapException {
+        try {
+            configuration = new PropertiesConfiguration("hadoop-unit-default.properties");
+        } catch (ConfigurationException e) {
+            throw new BootstrapException("bad config", e);
+        }
+    }
+
+
+    @Test
+    public void hdfsShouldStart() throws Exception {
+
+        FileSystem hdfsFsHandle = HdfsUtils.INSTANCE.getFileSystem();
+
+
+        FSDataOutputStream writer = hdfsFsHandle.create(new Path(configuration.getString(HadoopUnitConfig.HDFS_TEST_FILE_KEY)));
+        writer.writeUTF(configuration.getString(HadoopUnitConfig.HDFS_TEST_STRING_KEY));
+        writer.close();
+
+        // Read the file and compare to test string
+        FSDataInputStream reader = hdfsFsHandle.open(new Path(configuration.getString(HadoopUnitConfig.HDFS_TEST_FILE_KEY)));
+        assertEquals(reader.readUTF(), configuration.getString(HadoopUnitConfig.HDFS_TEST_STRING_KEY));
+        reader.close();
+        hdfsFsHandle.close();
+
+        URL url = new URL(
+                String.format( "http://localhost:%s/webhdfs/v1?op=GETHOMEDIRECTORY&user.name=guest",
+                        configuration.getInt( HadoopUnitConfig.HDFS_NAMENODE_HTTP_PORT_KEY ) ) );
+        URLConnection connection = url.openConnection();
+        connection.setRequestProperty( "Accept-Charset", "UTF-8" );
+        BufferedReader response = new BufferedReader( new InputStreamReader( connection.getInputStream() ) );
+        String line = response.readLine();
+        response.close();
+        assertThat("{\"Path\":\"/user/guest\"}").isEqualTo(line);
+    }
+}
+```
+
+## Remote mode
+This plugin start/stop a remote local hadoop-unit-standalone.
+
+To use it, add into the pom project stuff like that:
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <configuration>
+        <excludes>
+            <exclude>**/*IntegrationTest.java</exclude>
+        </excludes>
+    </configuration>
+    <executions>
+        <execution>
+            <id>integration-test</id>
+            <goals>
+                <goal>test</goal>
+            </goals>
+            <phase>integration-test</phase>
+            <configuration>
+                <excludes>
+                    <exclude>none</exclude>
+                </excludes>
+                <includes>
+                    <include>**/*IntegrationTest.java</include>
+                </includes>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+
+<plugin>
+    <artifactId>hadoop-unit-maven-plugin</artifactId>
+    <groupId>fr.jetoile.hadoop</groupId>
+    <version>2.5</version>
+    <executions>
+        <execution>
+            <id>start</id>
+            <goals>
+                <goal>start</goal>
+            </goals>
+            <phase>pre-integration-test</phase>
+        </execution>
+    </executions>
+    <configuration>
+        <hadoopUnitPath>/home/khanh/tools/hadoop-unit-standalone</hadoopUnitPath>
+        <exec>./hadoop-unit-standalone</exec>
+        <values>
+            <value>ZOOKEEPER</value>
+            <value>HDFS</value>
+            <value>HIVEMETA</value>
+            <value>HIVESERVER2</value>            
+        </values>
+        <outputFile>/tmp/toto.txt</outputFile>
+    </configuration>
+
+</plugin>
+
+<plugin>
+    <artifactId>hadoop-unit-maven-plugin</artifactId>
+    <groupId>fr.jetoile.hadoop</groupId>
+    <version>2.5</version>
+    <executions>
+        <execution>
+            <id>stop</id>
+            <goals>
+                <goal>stop</goal>
+            </goals>
+            <phase>post-integration-test</phase>
+        </execution>
+    </executions>
+    <configuration>
+        <hadoopUnitPath>/home/khanh/tools/hadoop-unit-standalone</hadoopUnitPath>
+        <exec>./hadoop-unit-standalone</exec>
+        <outputFile>/tmp/toto.txt</outputFile>
+    </configuration>
+
+</plugin>
+```
+Values can be:
+* HDFS
+* ZOOKEEPER
+* HIVEMETA
+* HIVESERVER2
+* SOLR
+* SOLRCLOUD
+* OOZIE
+* KAFKA
+* HBASE
+* MONGODB
+* CASSANDRA
+* ELASTICSEARCH
+* NEO4J
+* KNOX
+* ALLUXIO
+* REDIS
+
+hadoopUnitPath is not mandatory but system enviroment variable HADOOP_UNIT_HOME must be defined. 
+
+exec variable is optional.
+
+If both are set, HADOOP_UNIT_HOME override hadoopUnitPath.
+
+Warning: This plugin will modify hadoop.properties and delete hadoop unit logs.
+
+Here is a sample integration test:
+```java
+public class HdfsBootstrapIntegrationTest {
+
+    static private Configuration configuration;
+
+
+    @BeforeClass
+    public static void setup() throws BootstrapException {
+        try {
+            configuration = new PropertiesConfiguration("hadoop-unit-default.properties");
+        } catch (ConfigurationException e) {
+            throw new BootstrapException("bad config", e);
+        }
+    }
+
+
+    @Test
+    public void hdfsShouldStart() throws Exception {
+
+        FileSystem hdfsFsHandle = HdfsUtils.INSTANCE.getFileSystem();
+
+
+        FSDataOutputStream writer = hdfsFsHandle.create(new Path(configuration.getString(HadoopUnitConfig.HDFS_TEST_FILE_KEY)));
+        writer.writeUTF(configuration.getString(HadoopUnitConfig.HDFS_TEST_STRING_KEY));
+        writer.close();
+
+        // Read the file and compare to test string
+        FSDataInputStream reader = hdfsFsHandle.open(new Path(configuration.getString(HadoopUnitConfig.HDFS_TEST_FILE_KEY)));
+        assertEquals(reader.readUTF(), configuration.getString(HadoopUnitConfig.HDFS_TEST_STRING_KEY));
+        reader.close();
+        hdfsFsHandle.close();
+
+        URL url = new URL(
+                String.format( "http://localhost:%s/webhdfs/v1?op=GETHOMEDIRECTORY&user.name=guest",
+                        configuration.getInt( HadoopUnitConfig.HDFS_NAMENODE_HTTP_PORT_KEY ) ) );
+        URLConnection connection = url.openConnection();
+        connection.setRequestProperty( "Accept-Charset", "UTF-8" );
+        BufferedReader response = new BufferedReader( new InputStreamReader( connection.getInputStream() ) );
+        String line = response.readLine();
+        response.close();
+        assertThat("{\"Path\":\"/user/guest\"}").isEqualTo(line);
+    }
+}
+```
