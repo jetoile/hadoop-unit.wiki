@@ -37,18 +37,7 @@ Welcome to the Hadoop Unit wiki!
 		 tcpPort:14533
 		 indexName:test_index
 		 version:5.4.3
-- NEO4J 
-		 ip:127.0.0.1
-		 port:13533
-- KNOX 
-		 port:8888
-		 path:gateway
-		 cluster:mycluster
-		 services:namenode, webhdfs, webhbase
-- REDIS 
-		 masterPort:6379
-		 version:4.0.0
-		 type:SERVER
+...
 ```
 
 * [What is Hadoop Unit](https://github.com/jetoile/hadoop-unit/wiki/What-is-Hadoop-Unit)
