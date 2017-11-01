@@ -31,6 +31,8 @@ public static void tearDown() {
     HadoopBootstrap.INSTANCE.stopAll();
 }
 ```
+> **Note that because Hadoop Unit use, in this mode, the mecanism of maven dependency transitivity, if you just need, for example Hbase, you just need to indicate the dependency on the artifact ```hadoop-unit-hbase```. Automaticaly, Hadoop Unit will start Zookeeper and Hdfs under the hood and it will start then in the right order.**
+
 
 It is also possible to indicate which components you need.
 
@@ -52,6 +54,5 @@ public static void tearDown() throws NotFoundServiceException {
 }
 ```
 
-> **Note that because Hadoop Unit use, in this mode, the mecanism of maven dependency transitivity, if you just need, for example Hbase, you just need to indicate the dependency on the artifact ```hadoop-unit-hbase```.**
-
-> **Automaticaly, Hadoop Unit will start Zookeeper and Hdfs under the hood and it will start then in the right order.**
+> **Note that, in this mode, you could have classpath issues (with guava for example) with yours tests. Indeed, because Hadoop Unit has a lot of dependencies (hadoop's hells), you may have stuff like ```NoSuchMethodError``` or ```NoClassDefFound```.
+To fix these issues, use the maven's exclusion option.**
