@@ -257,6 +257,28 @@ public class HdfsBootstrapIntegrationTest {
 }
 ```
 
+## For windows user
+
+If you get errors which tell you that you can not write in the directory `C:\tmp` or `D:\tmp`, it is because you are not admin of you laptop. If you can create this directory and give access to it. If not possible, edit your `pom` file and for your components, set the property to the right value:
+
+sample:
+```xml
+<componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+    <componentName>ZOOKEEPER</componentName>
+    <artifact>fr.jetoile.hadoop:hadoop-unit-zookeeper:${hadoop-unit.version}</artifact>
+    <properties>
+      <zookeeper.temp.dir>C:/<path where you can write>/tmp/embedded_zk</zookeeper.temp.dir>
+    </properties>
+</componentArtifact>
+<componentArtifact implementation="fr.jetoile.hadoopunit.ComponentArtifact">
+    <componentName>HDFS</componentName>
+    <artifact>fr.jetoile.hadoop:hadoop-unit-hdfs:${hadoop-unit.version}</artifact>
+    <properties>
+      <hdfs.temp.dir>C:/<path where you can write>/tmp/embedded_hdfs</hdfs.temp.dir>
+    </properties> 
+</componentArtifact>
+```
+
 # Use the maven integration plugin in mode remote
 
 This plugin start/stop a remote local hadoop-unit-standalone.
