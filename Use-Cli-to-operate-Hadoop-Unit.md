@@ -2,12 +2,22 @@
 
 Hadoop-unit can be used with common tools such as:
 
-* hbase shell
-* kafka-console command
-* hdfs command
-* hive shell
+* [hdfs command]()
+* [hbase shell]()
+* [kafka-console command]()
+* [hive shell]()
+* [hive beeline]()
+* [cassandra shell]()
+* [alluxio shell]()
 
-### Kafka-console command
+# HDFS command
+
+* From directory `HADOOP_HOME/bin`, execute command: 
+```bash
+hdfs dfs -ls hdfs://localhost:20112/
+```
+
+# Kafka-console command
 
 * Download and unzip kafka
 * From directory `KAFKA_HOME/bin` (or `KAFKA_HOME/bin/windows` for windows), execute command: 
@@ -15,7 +25,7 @@ Hadoop-unit can be used with common tools such as:
 kafka-console-consumer --zookeeper localhost:22010 --topic topic
 ```
 
-### HBase Shell
+# HBase Shell
 
 * Download and unzip HBase
 * set variable `HBASE_HOME`
@@ -38,13 +48,7 @@ kafka-console-consumer --zookeeper localhost:22010 --topic topic
 hbase shell
 ```
 
-### HDFS command
-
-* From directory `HADOOP_HOME/bin`, execute command: 
-```bash
-hdfs dfs -ls hdfs://localhost:20112/
-```
-### Hive Shell
+# Hive Shell
 
 * Download and unzip Hive
 * edit file `HIVE_HOME/conf/hive-site.xml`:
@@ -61,7 +65,15 @@ hdfs dfs -ls hdfs://localhost:20112/
 hive
 ```
 
-### Alluxio Shell
+# Cassandra Shell
+
+* Download and unzip cassandra
+* From directory `CASSANDRA_HOME/bin`, execute command: 
+```bash
+./cqlsh localhost 13433
+```
+
+# Alluxio Shell
 
 * Download and unzip alluxio
 * edit file `ALLUXIO_HOME/conf/alluxio-env.sh`:
@@ -75,12 +87,4 @@ alluxio.master.port=14001
 * From directory `ALLUXIO_HOME/bin`, execute command: 
 ```bash
 ./alluxio fs ls <path>
-```
-
-### Cassandra Shell
-
-* Download and unzip cassandra
-* From directory `CASSANDRA_HOME/bin`, execute command: 
-```bash
-./cqlsh localhost 13433
 ```
