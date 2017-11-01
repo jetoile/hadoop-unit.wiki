@@ -13,3 +13,5 @@ Welcome to the Hadoop Unit wiki!
 * [Build](https://github.com/jetoile/hadoop-unit/wiki/How-to-build)
 
 * [Focus](https://github.com/jetoile/hadoop-unit/wiki/Focus)
+
+* [Licence](https://github.com/jetoile/hadoop-unit/wiki/Licence)
