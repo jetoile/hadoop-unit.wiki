@@ -16,6 +16,7 @@ Hadoop-unit can be used with common tools such as:
 ```bash
 hdfs dfs -ls hdfs://localhost:20112/
 ```
+**For windows user, you could have some issue like `-classpath is not known`. The cause of these errors are because your `JAVA_HOME` has space into. If your `JAVA_HOME` is linked to `C:\Program File\Java\...` then declared it as `C:\Progra~1\Java\...`
 
 # Kafka-console command
 
@@ -66,7 +67,17 @@ hive
 ```
 
 # Hive beeline
+*For linux/MacOS user only*
 
+* Download and unzip Hive
+* Execute command: 
+```bash
+beeline
+```
+* When prompted, fill:
+```bash
+!connect jdbc:hive2://localhost:20103 user password
+```
 
 # Cassandra Shell
 
