@@ -40,4 +40,4 @@ Welcome to the Hadoop Unit wiki!
 ...
 ```
 
-** For more informations, see [here](https://blog.jetoile.fr/hadoop-unit)**
+**For more informations, see [here](https://blog.jetoile.fr/hadoop-unit)**
