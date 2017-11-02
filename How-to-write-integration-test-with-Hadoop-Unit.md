@@ -1,1 +1,0 @@
-# How to write integration test with Hadoop Unit
